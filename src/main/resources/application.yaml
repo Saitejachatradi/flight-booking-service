@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: booking-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/bookingdb
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: booking-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      enable-auto-commit: true
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: event:com.flight.bookingservice.kafka.FlightBookingEvent
+        max.poll.interval.ms: 60000
+
+server:
+  port: 8082
+
+logging:
+  level:
+    org.springframework.kafka: ERROR
+    org.apache.kafka: ERROR
+    com.flight.bookingservice: INFO
+
+
+
+
